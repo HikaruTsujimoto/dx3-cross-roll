@@ -57,6 +57,55 @@ code,.calc,.metric b,.stats b,summary,#progress{overflow-wrap:anywhere}
 @media(max-width:450px){.step input.wide{width:70px}.side{padding:11px}.stage{gap:4px}.stage b{font-size:13px}.side .dice i{min-width:25px;font-size:14px}}
 .step input:invalid{color:#ff9ca7;outline:1px solid #ff9ca7;border-radius:4px}
 @media(max-width:420px){h1 small span{display:block;margin-left:6px}h1 small{font-size:clamp(10px,3.2vw,12px)}}
+/* Interactive walkthrough */
+body:has(#guide[open]){overflow:hidden}
+#guide{width:min(94vw,740px);max-height:92dvh;padding:0;background:#141c29;overscroll-behavior:contain}
+#guide::backdrop{background:#030712d9}
+.guideHead{position:sticky;top:0;background:#141c29;z-index:2;padding:16px 22px 0;border-bottom:1px solid var(--line)}
+.guideHead .row{gap:8px}
+.guideHead .note{margin-right:auto}
+.guideHead button{padding:8px 12px}
+.guideHead nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:13px}
+.guideHead nav button{font-size:14px;border:0;border-radius:7px 7px 0 0;background:none;color:var(--dim);padding:12px 0;border-bottom:3px solid transparent}
+.guideHead nav [aria-current=step]{background:#183336;border-color:var(--a);color:var(--a)}
+.guideBody{padding:20px 24px}
+.guideBody h3{font-size:19px;margin:0 0 8px}
+.guideBody .side h3{font-size:15px;margin:0}
+.guideBody p{margin:6px 0;font-size:14px;color:#c2cede}
+.guideBody .side p{font-size:12px;color:var(--dim)}
+.lesson{background:#0c1420;padding:16px 18px;border:1px solid var(--line);border-radius:12px;margin:16px 0}
+.lesson .metric b{font-size:clamp(38px,32cqi,68px)}
+.lesson .totals{padding:14px 0}
+.lesson .buttons button{padding:12px 0}
+.lesson hr{margin:14px 0}
+.lesson .row{flex-wrap:wrap}
+.guideBody .primary{background:var(--a);border:none;color:#082b26;padding:12px 18px}
+#demoRoll{width:100%;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+.exampleField{display:grid;grid-template-columns:125px 54px 1fr;gap:12px;align-items:center;margin:9px 0}
+.exampleField b{font:bold 18px monospace;text-align:center;border:1px solid #394856;background:#152233;border-radius:7px;padding:7px 0}
+.exampleField span{font-size:13px;color:#bbcadf}
+.exampleField.atk b,#demoDamage,.gold{color:#ffcb8b}
+.walkFoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:8px}
+#guide summary{color:#d5e2f4;font-weight:600}
+#guide details p{font-size:13px}
+#guide .breakdown{margin-top:12px}
+#guide .stage{margin-top:8px}
+#demoNote{border-left:3px solid #bc9eea;padding:4px 0 4px 12px}
+#guide .tag{font-size:12px;font-weight:600;color:var(--a);background:#193936;border-radius:6px;padding:4px 8px}
+@media(max-width:560px){
+ .guideHead{padding:10px 12px 0}
+ .guideHead nav button{font-size:12px}
+ .guideHead .note{display:none}
+ .guideBody{padding:14px}
+ .guideBody h3{font-size:17px}
+ .guideBody p{font-size:13px}
+ .lesson{padding:12px;margin:12px 0}
+ .exampleField{grid-template-columns:1fr 46px;gap:3px 8px;margin:8px 0}
+ .exampleField span{grid-column:1;font-size:12px}
+ .exampleField b{grid-row:1/3;grid-column:2}
+ .guideBody .primary,.walkFoot button{padding:10px;font-size:13px}
+ .lesson .buttons button{font-size:14px}
+}
 </style>
 <header><strong><em>◇</em> CROSS <em>ROLL</em></strong><button id="help">？ 使い方</button></header>
 <main><h1>ダイス判定 <small>【ダブルクロス The 3rd Edition 非公式ファンツール】<span>v1.5</span></small></h1>
@@ -84,12 +133,24 @@ code,.calc,.metric b,.stats b,summary,#progress{overflow-wrap:anywhere}
 </div></section>
 <section class="history"><div class="row"><h2>判定履歴</h2><button class="quiet" id="clear">履歴を消去</button></div><div id="log"><p>まだ判定がありません。</p></div></section>
 </main><footer>原作　矢野俊策／F.E.A.R.　発行　KADOKAWA<br><a style="color:var(--a)" href="https://github.com/HikaruTsujimoto/dx3-cross-roll/blob/main/dice.c">計算コード（C）</a>　·　<a style="color:var(--a)" href="?v=1.5">v1.5</a></footer>
-<dialog id="guide"><div class="row"><h2>使い方</h2><button onclick="this.closest('dialog').close()">閉じる</button></div>
-<p>ダイス数とクリティカル値（C値）、技能などの固定値を設定します。C値以上の目があればその段を10点とし、該当した個数だけ振り足します。最後の最大値と固定値を加算します。初回がすべて1なら達成値は0です。</p>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="guideHead">
+ <div class="row"><h2 id="guideTitle">使い方</h2><span class="tag">練習モード</span><span class="note">本番の設定・結果・履歴は変わりません</span><button id="guideClose" autofocus>閉じる</button></div>
+ <nav aria-label="使い方の手順">
+  <button data-page="0">① 判定設定</button>
+  <button data-page="1">② 結果と効果</button>
+  <button data-page="2">③ 詳細判定</button>
+ </nav>
+</div>
+<div class="guideBody">
+ <div id="lesson"></div>
+ <details id="moreRules"><summary>入力範囲・期待値・判定ルールを確認</summary><p>ダイス数とクリティカル値（C値）、技能などの固定値を設定します。C値以上の目があればその段を10点とし、該当した個数だけ振り足します。最後の最大値と固定値を加算します。初回がすべて1なら達成値は0です。</p>
 <p>どちらの期待値もエフェクト使用前の理論平均です。攻撃力の期待値には、達成値に応じたダイス、攻撃ダイス数、固定の攻撃力を含みます。達成値が0以下のときはダメージを0として計算します。</p>
 <p>妖精の手、妖精の輪は各判定で順に1回ずつ使えます。初回の全1にも使用できます。シナリオ中の残り回数と侵蝕率は各自で管理してください。</p>
 <p>ダメージは命中を仮定した防御適用前の値です。達成値を10で割り、切り捨てて1を足し、「攻撃ダイス数」を加えた個数のD10と攻撃力を合計します。達成値が0以下なら振りません。エフェクトで増えた分だけ追加します。</p>
-<p>判定ダイス数は1〜999個、攻撃ダイス数は0〜999個です。固定値と攻撃力は−9999〜9999の整数を入力できます。ダメージ用のダイスが1,000個を超える場合は出目別に個数を表示します。大量のダイスを振る途中でも中止できます。</p><p>設定変更は次の判定から反映されます。履歴はこのページを開いている間、最新30件を保持します。</p></dialog>
+<p>判定ダイス数は1〜999個、攻撃ダイス数は0〜999個です。固定値と攻撃力は−9999〜9999の整数を入力できます。ダメージ用のダイスが1,000個を超える場合は出目別に個数を表示します。大量のダイスを振る途中でも中止できます。</p><p>設定変更は次の判定から反映されます。履歴はこのページを開いている間、最新30件を保持します。</p></details>
+</div>
+</dialog>
 <script>
 const $=id=>document.getElementById(id)
 const fields=[['n','ダイス数',8,1,999],['c','クリティカル値',7,2,10],['m','固定値',4,-9999,9999],['a','攻撃力',10,-9999,9999],['x','攻撃ダイス数',0,0,999]]
@@ -225,12 +286,12 @@ let current,records=[]
 function faces(values,c=11,index=-1){
  return values.map((v,i)=>i===index?`<i class="magic">${v}→10</i>`:`<i class="${v>=c?'crit':''}">${v}</i>`).join('')
 }
-function totals(r){
+function totals(r,demo=false){
  const value=r.attack?r.total:'—'
  const size=v=>String(v).length>4?'long':''
  return `<div class="totals">
-  <div class="metric">達成値<b id="score" style="--digits:${String(r.score).length}" class="${size(r.score)}">${r.score}</b>${r.fail?'<span class="fail">ファンブル</span>':''}</div>
-  <div class="metric">ダメージ<b id="damage" style="--digits:${String(value).length}" class="${r.attack?size(value):'off'}">${value}</b>${r.attack?'':'<span>判定オフ</span>'}</div>
+  <div class="metric">達成値<b id="${demo?'demoScore':'score'}" style="--digits:${String(r.score).length}" class="${size(r.score)}">${r.score}</b>${r.fail?'<span class="fail">ファンブル</span>':''}</div>
+  <div class="metric">ダメージ<b id="${demo?'demoDamage':'damage'}" style="--digits:${String(value).length}" class="${r.attack?size(value):'off'}">${value}</b>${r.attack?'':'<span>判定オフ</span>'}</div>
  </div>`
 }
 function breakdown(r){
@@ -298,6 +359,99 @@ $('form').onsubmit=e=>{e.preventDefault();run(false)}
 $('hand').onclick=$('ring').onclick=()=>run(true)
 $('clear').onclick=()=>{records=[];$('log').innerHTML='<p>履歴はありません。</p>'}
 $('reset').onclick=()=>{$('form').reset();preview()}
-$('help').onclick=()=>$('guide').showModal()
+// Replay fixed dice through the same engine, without recording a live roll.
+let example
+function exampleRoll(uses=0){
+ const r={n:3,c:7,m:4n,a:5n,x:1n,attack:true,rows:[],damage:[],used:0}
+ const sequence=[7,9,2, 8,1, 3, 2,3,4,5, 8,4, 6,7, 1,8]
+ const saved=[active,drawDie,bins.slice()]
+ try{
+  for(let i=0;i<=uses;i++)resolve(r,()=>sequence.shift())
+ }finally{
+  active=saved[0];drawDie=saved[1];bins.set(saved[2])
+ }
+ return r
+}
+function lesson(page){
+ const r=example
+ for(const button of $('guide').querySelectorAll('nav button')){
+  if(Number(button.dataset.page)===page)button.setAttribute('aria-current','step')
+  else button.removeAttribute('aria-current')
+ }
+ $('moreRules').open=false
+ if(page===0){
+  $('lesson').innerHTML=`
+   <h3>まずは3個のダイスで判定してみよう</h3>
+   <p>練習では下の設定と出目を使います。本番の設定や履歴には影響しません。</p>
+   <div class="lesson">
+    <div class="row"><h2>判定設定</h2><code>${formula(r)}</code></div>
+    <div class="exampleField">ダイス数<b>3</b><span>最初に振る10面ダイスの数</span></div>
+    <div class="exampleField">クリティカル値<b>7</b><span>7以上の目が出た個数だけ振り足す</span></div>
+    <div class="exampleField">固定値<b>+4</b><span>最後に達成値に加える値</span></div>
+    <hr>
+    <div class="row"><h2>ダメージも振る</h2><span class="tag">オン</span></div>
+    <div class="exampleField atk">攻撃力<b>+5</b><span>ダメージの合計に加える値</span></div>
+    <div class="exampleField atk">攻撃ダイス数<b>1</b><span>達成値で決まる個数に追加する数</span></div>
+    <button class="primary" id="demoRoll">${$('roll').querySelector('svg').outerHTML} ダイスを振る</button>
+   </div>
+   <p>本番では「＋」「−」や直接入力で数値を変更できます。判定だけを行うときは「ダメージも振る」をオフにします。</p>`
+  $('demoRoll').onclick=()=>{example=exampleRoll();lesson(1)}
+ }else if(page===1){
+  const hints=[
+   '「妖精の手」を押してみましょう。最後の3を10に変えて、ダイスを1個振り足します。',
+   '妖精の手で達成値が27から48に上がりました。「妖精の輪」を押すと、もう一度振り足せます。',
+   '妖精の輪で達成値が48から55に上がりました。追加の1個で8が出て、ダメージは32から40になりました。'
+  ]
+  $('lesson').innerHTML=`
+   <h3>結果を見て、振り足すか決めよう</h3>
+   <p><b>達成値</b>で判定の成否を確認し、命中したら<span class="gold">ダメージ</span>から装甲やガードの分を引きます。</p>
+   <div class="lesson">
+    <div class="row"><h2>判定結果</h2><code>${formula(r)}</code></div>
+    <div id="sampleTotals" aria-live="polite"></div>
+    <hr>
+    <div class="row"><h2>エフェクト</h2><button class="quiet" id="again">↺ 使用前に戻す</button></div>
+    <div class="buttons"><button id="tryHand">✦ 妖精の手<span></span></button><button id="tryRing">◎ 妖精の輪<span></span></button></div>
+   </div>
+   <p id="demoNote" role="status"></p>
+   <div class="walkFoot"><button data-page="0">‹ 判定設定</button><button class="primary" data-page="2">詳細判定を見る ›</button></div>`
+  function update(used){
+   example=exampleRoll(used)
+   $('sampleTotals').innerHTML=totals(example,true)
+   $('tryHand').disabled=used!==0
+   $('tryRing').disabled=used!==1
+   $('tryHand').lastElementChild.textContent=used?'使用済み':'使用可能'
+   $('tryRing').lastElementChild.textContent=['妖精の手の使用後','使用可能','使用済み'][used]
+   $('demoNote').textContent=hints[used]
+  }
+  $('tryHand').onclick=()=>{update(1);$('tryRing').focus({preventScroll:true})}
+  $('tryRing').onclick=()=>{update(2);$('again').focus({preventScroll:true})}
+  $('again').onclick=()=>update(0)
+  update(r.used)
+ }else{
+  $('lesson').innerHTML=`
+   <h3>出目を上から順に追ってみよう</h3>
+   <p>最初の行では<b>7と9</b>がクリティカル。2個とも振り足し、この行の得点は<b>10点</b>です。</p>
+   <div class="breakdown">${breakdown(r)}</div>
+   <p>達成値${r.score}の十の位は${r.score/10n}。基本の1個と設定した1個を加え、<span class="gold">合計${r.count}個</span>を振ります。${r.used?'エフェクトで増えた分だけ追加し、元の出目は残します。':''}</p>
+   <div class="walkFoot"><button data-page="1">‹ 結果と効果</button><button class="primary" id="finishGuide">判定画面に戻る</button></div>`
+  $('finishGuide').onclick=()=>$('guide').close()
+ }
+ $('guide').scrollTop=0
+}
+$('guide').addEventListener('click',e=>{
+ const button=e.target.closest('[data-page]')
+ if(button){
+  const page=Number(button.dataset.page)
+  lesson(page)
+  $('guide').querySelector('nav [aria-current]').focus({preventScroll:true})
+ }
+})
+$('guideClose').onclick=()=>$('guide').close()
+$('help').onclick=()=>{
+ example=exampleRoll()
+ lesson(0)
+ $('guide').showModal()
+ $('guide').scrollTop=0
+}
 preview()
 </script></html>
