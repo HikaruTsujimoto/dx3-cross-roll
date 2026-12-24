@@ -41,5 +41,8 @@ int main(void) {
     assert(roll(1,7,4,5,0,1,1,0,0,0));
     assert(!get_failed() && get_score()==15 && get_damage()==12);
     printf("8DX7+4  達成値 %.8f  攻撃力 %.8f\n", expected(8,7,4), expectedAttack(8,7,4,10,0));
+    cursor = 0;
+    assert(damage_batch(0) == 0 && damage_batch(3) == 18);
+    assert(damage_batch(50001) == -1);
     puts("OK");
 }

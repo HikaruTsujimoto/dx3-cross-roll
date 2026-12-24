@@ -62,6 +62,18 @@ int damage_count(int score, int extra) {
     return score > 0 ? score / 10 + 1 + extra : 0;
 }
 
+// ブラウザは巨大な個数を小分けにして渡し、部分和を多倍長整数に加算する。
+int damage_batch(int count) {
+    if (count < 0 || count > 50000) return -1;
+    int sum = 0;
+    for (int i = 0; i < count; ++i) {
+        int value = draw();
+        record_damage(value);
+        sum += value;
+    }
+    return sum;
+}
+
 static int score, failed, total, used;
 int get_score(void) { return score; }
 int get_failed(void) { return failed; }

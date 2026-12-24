@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64, subprocess, sys, tempfile
 root = Path(__file__).resolve().parent
-exports = "expected expectedAttack damage_mean roll get_score get_failed get_damage get_used"
+exports = "expected expectedAttack damage_mean damage_batch roll get_score get_failed get_damage get_used"
 with tempfile.TemporaryDirectory() as tmp:
     out = Path(tmp) / "dice.wasm"
     subprocess.run([sys.executable, "-m", "ziglang", "cc", "-target", "wasm32-freestanding",
