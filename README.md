@@ -1,6 +1,6 @@
-# CROSS ROLL v1.2
+# CROSS ROLL v1.3
 
-[判定ツールを開く](https://hikarutsujimoto.github.io/dx3-cross-roll/?v=1.2)
+[判定ツールを開く](https://hikarutsujimoto.github.io/dx3-cross-roll/?v=1.3)
 
 『ダブルクロス The 3rd Edition』用の非公式ツールです。判定、振り足し、妖精の手と妖精の輪、ダメージ、期待値を [dice.c](dice.c) で計算します。画面と乱数の取得は JavaScript が担当します。ブラウザでは同じ C コードから生成した WebAssembly を実行します。index.html 単体でオフラインでも利用できます。
 
