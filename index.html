@@ -1,11 +1,46 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="version" content="1.2"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cross Roll | ダブルクロス 3rd 判定ツール</title>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="version" content="1.3"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cross Roll | ダブルクロス 3rd 判定ツール</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b101a;color:#edf3ff;font:14px system-ui,sans-serif;--line:#2b3546;--a:#61e4c4;--dim:#a1aec3;color-scheme:dark}header,main,footer{max-width:1080px;margin:auto;padding:0 24px}header,.row,h2,.field,.step,.buttons{display:flex;align-items:center;gap:10px}header,.row,.field{justify-content:space-between}header{height:82px;border-bottom:1px solid var(--line)}strong{font:bold italic 24px Arial;letter-spacing:-1px}em,b,small{color:var(--a)}small,code{font:600 12px monospace;letter-spacing:1px}h1{font-size:26px;margin:30px 0 23px;letter-spacing:.04em}h1 small{margin-left:15px}main>div{display:grid;grid-template-columns:38% 1fr;gap:20px;align-items:start}section{background:#141c29;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}h2{font-size:17px;margin:0}h2:before{content:'';width:4px;height:17px;background:var(--a);border-radius:4px}button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #3b485d;background:#202b3c;border-radius:9px;padding:10px 14px;font-weight:600}button:hover:enabled{filter:brightness(1.2)}button:disabled{opacity:.44;cursor:default}.quiet{color:var(--dim);background:none;border:none;padding:6px;font-size:13px}.field{margin-top:15px}.step{background:#0c1320;border:1px solid var(--line);padding:3px;border-radius:10px;gap:0}.step button{padding:0;width:33px;height:33px;border:none;font-size:20px;font-weight:400;border-radius:7px}input[type=number]{appearance:textfield;background:none;width:64px;text-align:center;border:none;font:bold 18px monospace}input::-webkit-inner-spin-button{appearance:none}hr{border:none;border-top:1px solid var(--line);margin:22px 0}input[type=checkbox]{appearance:none;background:#485267;padding:3px;width:42px;border-radius:20px;margin:0;cursor:pointer}input:checked{background:var(--a)}input[type=checkbox]:before{content:'';display:block;width:16px;height:16px;background:white;border-radius:50%}input:checked:before{transform:translateX(20px);background:#102227}
-#roll{background:var(--a);color:#062820;width:100%;font-size:17px;padding:14px;border:none;margin-top:22px;display:flex;align-items:center;justify-content:center;gap:10px}.hero{background:radial-gradient(ellipse at 50% 22%,#19313e,transparent 62%),#141c29}.center{text-align:center;position:relative;padding:8px 0 14px}.center svg{display:block;margin:auto;max-width:100%}p,footer,summary,.note{color:var(--dim);font-size:13px;line-height:1.7}p{margin:6px 0}.buttons button{flex:1;color:#ccbfff;border-color:#65548a;background:#2a2542;padding:13px 2px}.buttons{margin-top:14px}.stats{display:flex;text-align:center;margin-top:16px;background:#0e1622;border-radius:10px;padding:14px 0}.stats div{flex:1;color:var(--dim);font-size:12px}.stats div+div{border-left:1px solid var(--line)}.stats b{display:block;font: bold 21px monospace;margin-top:5px}.history{margin-top:20px}footer{text-align:center;padding:22px 10px;font-size:11px}dialog{background:#182130;color:inherit;border:1px solid var(--line);border-radius:15px;width:min(92%,500px);padding:24px}dialog::backdrop{background:#000a}#score{font:bold 60px monospace;color:var(--a)}.dice{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:8px 0}.dice i{background:#263347;border-radius:6px;padding:6px;font:bold 15px monospace;min-width:30px;text-align:center}.dice .crit{background:#174842;color:var(--a)}.dice .magic{background:#453868;color:#eee0ff}.dice b{margin-left:auto}.damage{margin:16px 0;color:#ffcc8f}.damage strong{margin-left:10px}summary{cursor:pointer;padding:10px 0}details{border-top:1px solid var(--line);margin-top:12px}#log{max-height:400px;overflow:auto}#formula{color:var(--a)}[hidden]{display:none!important}
+#roll{background:var(--a);color:#062820;width:100%;font-size:17px;padding:14px;border:none;margin-top:22px;display:flex;align-items:center;justify-content:center;gap:10px}.hero{background:radial-gradient(ellipse at 50% 22%,#19313e,transparent 62%),#141c29}.center{text-align:center;position:relative;padding:8px 0 14px}.center svg{display:block;margin:auto;max-width:100%}p,footer,summary,.note{color:var(--dim);font-size:13px;line-height:1.7}p{margin:6px 0}.buttons button{flex:1;color:#ccbfff;border-color:#65548a;background:#2a2542;padding:13px 2px}.buttons{margin-top:14px}.stats{display:flex;text-align:center;margin-top:16px;background:#0e1622;border-radius:10px;padding:14px 0}.stats div{flex:1;color:var(--dim);font-size:12px}.stats div+div{border-left:1px solid var(--line)}.stats b{display:block;font: bold 21px monospace;margin-top:5px}.history{margin-top:20px}footer{text-align:center;padding:22px 10px;font-size:11px}dialog{background:#182130;color:inherit;border:1px solid var(--line);border-radius:15px;width:min(92%,500px);padding:24px}dialog::backdrop{background:#000a}.dice{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:8px 0}.dice i{background:#263347;border-radius:6px;padding:6px;font:bold 15px monospace;min-width:30px;text-align:center}.dice .crit{background:#174842;color:var(--a)}.dice .magic{background:#453868;color:#eee0ff}.dice b{margin-left:auto}summary{cursor:pointer;padding:10px 0}details{border-top:1px solid var(--line);margin-top:12px}#log{max-height:400px;overflow:auto}#formula{color:var(--a)}[hidden]{display:none!important}
 @media(max-width:780px){main>div{grid-template-columns:1fr}header,main{padding:0 14px}header{height:62px}section{padding:18px}h1{font-size:21px;margin:20px 0}h1 small{display:block;margin:6px 0}main{max-width:580px}.field{margin-top:10px}.hero{scroll-margin:10px}hr{margin:16px 0}}
+main>div{align-items:stretch}
+.hero{display:flex;flex-direction:column;--gold:#ffcb8b}
+#out{flex:1;display:grid;align-items:center;min-height:255px}
+.totals,.breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.totals{text-align:center;padding:24px 0}
+.metric{container-type:inline-size;font-size:16px;font-weight:700;align-content:center}
+.metric+.metric{border-left:1px solid #3b475a}
+.metric b{display:block;margin-top:14px;font:bold 80px/1.1 monospace;font-size:min(38cqi,100px);letter-spacing:-.055em}
+.metric b.long{font-size:min(29cqi,78px)}
+.metric span{display:block;font-size:13px;color:var(--dim)}
+.metric .fail{color:#ff9ca7}
+#damage,.attackSide h3,.attackSide code,.attackSide b,.attackSide small{color:#ffcb8b}
+#damage.off{color:var(--dim)}
+.buttons button{font-size:17px;padding:16px 0}
+.buttons button:enabled{background:#423564;color:#f0eaff;border-color:#bf9cff}
+.buttons button:disabled{opacity:1;background:#181f2d;border-color:#354054;color:#94a1b8}
+.buttons span{display:block;margin-top:5px;font-weight:500;font-size:12px}
+#status{font-size:12px}
+.breakdown{margin-top:18px;gap:16px}
+.side{background:#0d1521;border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.side .row{flex-wrap:wrap}
+.side h3{font-size:15px;margin:0;color:var(--a)}
+.side.attackSide h3{color:#ffcb8b}
+.side p{margin:14px 0 0}
+.side .dice{margin:0;gap:7px}
+.side .dice i{font-size:17px;min-width:34px;padding:7px}
+.attackSide .dice i{background:#402f24;color:#ffd5a3}
+.stage{display:grid;grid-template-columns:minmax(38px,max-content) 1fr auto;align-items:center;gap:8px;margin-top:15px}
+.stage small{color:var(--dim)}
+.stage b{font:700 16px monospace}
+.stage label{color:#cfbaff;font-size:12px}
+.calc{border-top:1px solid var(--line);padding-top:13px;margin-top:16px;color:#bac7da;line-height:1.7}
+.calc b{font-size:17px}
+@media(max-width:780px){#out{min-height:185px}.center svg{height:145px}.buttons button{font-size:15px;padding:11px 0}.metric{font-size:14px}}
+@media(max-width:640px){.breakdown{grid-template-columns:1fr;gap:12px}.side{padding:13px}.stage{grid-template-columns:minmax(30px,max-content) 1fr auto;gap:5px}.side .dice{gap:5px}.side .dice i{font-size:15px;min-width:29px;padding:5px}.side code{letter-spacing:0}}
 </style>
 <header><strong><em>◇</em> CROSS <em>ROLL</em></strong><button id="help">？ 使い方</button></header>
-<main><h1>ダイス判定 <small>DOUBLE CROSS  /  THE 3RD EDITION　v1.2</small></h1>
+<main><h1>ダイス判定 <small>DOUBLE CROSS  /  THE 3RD EDITION　v1.3</small></h1>
 <div><section><div class="row"><h2>判定設定</h2><button class="quiet" id="reset">↺ 初期化</button></div>
 <form id="form"><div id="check"></div><hr>
 <label class="row"><strong style="font: bold 15px system-ui">ダメージも振る</strong><input type="checkbox" id="attack" checked></label>
@@ -20,11 +55,16 @@
 <g transform="rotate(12 190 106)" stroke="#91ffe3" stroke-linejoin="round" stroke-width="1.6"><path d="M190 36 255 89 237 143 190 176 143 143 125 89Z" fill="#123d50"/><path d="M125 89 190 36 153 119Z M227 119 255 89 237 143 190 176Z" fill="url(#g)"/><path d="M190 36 227 119 190 176 153 119Z" fill="#11565e"/><path d="M153 119H227L255 89 M143 143 153 119" fill="none"/><text x="190" y="108" fill="#fff" text-anchor="middle" font-size="29" stroke="none" font-weight="bold">10</text></g>
 <path fill="#72efd0" d="M89 46l2 8 8 2-8 2-2 8-2-8-8-2 8-2zM298 135l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/><circle cx="323" cy="60" r="3" fill="#80fada"/></svg>
 判定待ち<p>設定を確認して「ダイスを振る」を押してください</p></div></div>
-<hr><div class="row"><h2>エフェクト</h2><span class="note" id="status">判定後に使用可能</span></div>
-<div class="buttons"><button id="hand" disabled>✦ 妖精の手</button><button id="ring" disabled>◎ 妖精の輪</button></div>
+<hr><div class="row"><h2>エフェクト</h2><span class="note" role="status" id="status">判定後に使用可能</span></div>
+<div class="buttons"><button id="hand" disabled>✦ 妖精の手<span id="handState">判定待ち</span></button><button id="ring" disabled>◎ 妖精の輪<span id="ringState">判定待ち</span></button></div>
 <p style="margin-top:12px">最後の出目を1つ10に変更して振り足します。妖精の輪でさらにもう1回使えます。</p></section></div>
+<section class="history" id="detail"><h2>詳細判定</h2>
+<div class="breakdown">
+<div class="side"><h3>判定ダイス</h3><p>各回の出目を表示します。</p></div>
+<div class="side attackSide"><h3>攻撃ダイス</h3><p>ダメージの出目を表示します。</p></div>
+</div></section>
 <section class="history"><div class="row"><h2>判定履歴</h2><button class="quiet" id="clear">履歴を消去</button></div><div id="log"><p>まだ判定がありません。</p></div></section>
-</main><footer>『ダブルクロス The 3rd Edition』非公式ファンツール<br>原作　矢野俊策／F.E.A.R.　発行　KADOKAWA<br><a style="color:var(--a)" href="https://github.com/HikaruTsujimoto/dx3-cross-roll/blob/main/dice.c">計算コード（C）</a>　·　<a style="color:var(--a)" href="?v=1.2">v1.2</a></footer>
+</main><footer>『ダブルクロス The 3rd Edition』非公式ファンツール<br>原作　矢野俊策／F.E.A.R.　発行　KADOKAWA<br><a style="color:var(--a)" href="https://github.com/HikaruTsujimoto/dx3-cross-roll/blob/main/dice.c">計算コード（C）</a>　·　<a style="color:var(--a)" href="?v=1.3">v1.3</a></footer>
 <dialog id="guide"><div class="row"><h2>使い方</h2><button onclick="this.closest('dialog').close()">閉じる</button></div>
 <p>ダイス数とクリティカル値（C値）、技能などの固定値を設定します。C値以上の目があればその段を10点とし、該当した個数だけ振り足します。最後の最大値と固定値を加算します。初回がすべて1なら達成値は0です。</p>
 <p>どちらの期待値もエフェクト使用前の理論平均です。攻撃力の期待値には、達成値に応じたダイス、攻撃ダイス数、固定の攻撃力を含みます。達成値が0以下のときはダメージを0として計算します。</p>
@@ -89,22 +129,47 @@ let current,records=[]
 function faces(values,c=11,index=-1){
  return values.map((v,i)=>i===index?`<i class="magic">${v}→10</i>`:`<i class="${v>=c?'crit':''}">${v}</i>`).join('')
 }
-function result(r){
- const damage=r.total
- return `<div class="center"><p>${r.fail?'ファンブル':'達成値'}</p><div id="score">${r.score}</div><code>${r.fail?'初回すべて1':(r.rows.length-1)+' × 10 + '+Math.max(...r.rows.at(-1).values)+' '+signed(r.m)}</code></div>`+
- r.rows.map(({values,index,effect},i)=>`<div class="dice"><small>#${i+1}</small>${effect===1?'妖精の手':effect===2?'妖精の輪':''}${faces(values,r.c,index)}<b>${i===r.rows.length-1?Math.max(...values):'10 ↻'}</b></div>`).join('')+
- (!r.attack?'':!r.damage.length?'<p>達成値が0以下のためダメージなし</p>':`<div class="damage">ダメージ <strong>${damage}</strong>　${r.damage.length}D10${signed(r.a)}<div class="dice">${faces(r.damage)}</div><p>このダメージ式の期待値　${engine.damage_mean(r.damage.length,r.a).toFixed(1)}</p></div>`)
+function totals(r){
+ const value=r.attack?r.total:'—'
+ const size=v=>String(v).length>4?'long':''
+ return `<div class="totals">
+  <div class="metric">達成値<b id="score" class="${size(r.score)}">${r.score}</b>${r.fail?'<span class="fail">ファンブル</span>':''}</div>
+  <div class="metric">ダメージ<b id="damage" class="${r.attack?size(value):'off'}">${value}</b>${r.attack?'':'<span>判定オフ</span>'}</div>
+ </div>`
+}
+function breakdown(r){
+ const rows=r.rows.map(({values,index,effect},i)=>{
+  const label=effect===1?'妖精の手':effect===2?'妖精の輪':''
+  const points=i===r.rows.length-1?Math.max(...values):'10 ↻'
+  return `<div class="stage"><small>#${i+1}</small><div class="dice">${label?'<label>'+label+'</label>':''}${faces(values,r.c,index)}</div><b>${r.fail?'失敗':points}</b></div>`
+ }).join('')
+ const calc=r.fail?'初回すべて1':(r.rows.length-1)+' × 10 + '+Math.max(...r.rows.at(-1).values)+' '+signed(r.m)
+ const count=r.damage.length
+ const attack=count?`
+  <div class="stage"><small>${count}D</small><div class="dice">${faces(r.damage)}</div><b>${r.total-r.a}</b></div>
+  <div class="calc">出目合計 ${r.total-r.a} ${signed(r.a)} ＝ <b>${r.total}</b></div>
+  <p>このダメージ式の期待値　${engine.damage_mean(count,r.a).toFixed(1)}</p>`
+  :`<p>${r.attack?'達成値が0以下のため、ダメージは0です。':'ダメージ判定はオフです。'}</p>`
+ return `<div class="side">
+  <div class="row"><h3>判定ダイス</h3><code>${formula(r)}</code></div>
+  ${rows}<div class="calc">${calc} ＝ <b>${r.score}</b></div>
+  <p>緑はクリティカル、紫はエフェクトによる変更です。</p>
+ </div>
+ <div class="side attackSide"><div class="row"><h3>攻撃ダイス</h3><code>${count?count+'D10'+signed(r.a):''}</code></div>${attack}</div>`
 }
 function show(){
  const r=current
  $('formula').textContent=formula(r)
- $('out').innerHTML=result(r)
+ $('out').innerHTML=totals(r)
+ $('detail').querySelector('.breakdown').innerHTML=breakdown(r)
+ $('handState').textContent=r.used?'使用済み':'使用可能'
+ $('ringState').textContent=['妖精の手の使用後','使用可能','使用済み'][r.used]
  $('hand').disabled=r.used!==0
  $('ring').disabled=r.used!==1
  $('status').textContent=['妖精の手を使用可能','妖精の輪を使用可能','使用済み'][r.used]
  if(records[0]!==r)records.unshift(r)
  records.length=Math.min(records.length,30)
- $('log').innerHTML=records.map(v=>`<details><summary>${v.time}　${formula(v)}　達成値 <b>${v.score}</b>　${v.damage.length?'ダメージ '+v.total:''} ${v.used?' ✦ ×'+v.used:''}</summary>${result(v).replace('id="score"','class="old"')}</details>`).join('')
+ $('log').innerHTML=records.map(v=>`<details><summary>${v.time}　${formula(v)}　達成値 <b>${v.score}</b>　${v.attack?'ダメージ '+v.total:''} ${v.used?' ✦ ×'+v.used:''}</summary><div class="breakdown">${breakdown(v)}</div></details>`).join('')
 }
 $('form').oninput=preview
 $('form').onsubmit=e=>{
