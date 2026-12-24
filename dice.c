@@ -1,4 +1,4 @@
-// CROSS ROLL 計算本体。UI の入力範囲は 1<=n<=200, 2<=c<=10。
+// CROSS ROLL 計算本体。UI の入力範囲は 1<=n<=999, 2<=c<=10。
 // 外部から渡すのは出目と表示用の記録先のみ。テストでは固定の出目を使う。
 #ifdef __wasm__
 #define IMPORT(name) __attribute__((import_module("env"), import_name(#name)))
@@ -84,7 +84,9 @@ int get_used(void) { return used; }
 // 以前の出目を残すため、ダメージは不足分のみ追加する。
 int roll(int n, int c, int modifier, int attack, int extra, int enabled,
          int rounds, int effects, int prior_count, int prior_total) {
-    if (n < 1 || n > 200 || c < 2 || c > 10 || effects >= 2) return 0;
+    if (n < 1 || n > 999 || c < 2 || c > 10 || effects >= 2) return 0;
+    if (modifier < -9999 || modifier > 9999 || attack < -9999 || attack > 9999 ||
+        extra < 0 || extra > 999) return 0;
     used = effects + (rounds > 0);
     int count = rounds ? 1 : n;
     int best;

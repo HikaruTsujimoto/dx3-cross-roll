@@ -6,8 +6,9 @@
 
 static const int sequence[] = {7,9,2, 8,1, 3, 2,3,4,5, 8,4, 6,7, 1,8, 1, 1,3,4};
 static unsigned cursor;
-static int rows, dice;
+static int rows, dice, fixed_die;
 int draw(void) {
+    if (fixed_die) return fixed_die;
     assert(cursor < sizeof(sequence)/sizeof(sequence[0]));
     return sequence[cursor++];
 }
@@ -44,5 +45,16 @@ int main(void) {
     cursor = 0;
     assert(damage_batch(0) == 0 && damage_batch(3) == 18);
     assert(damage_batch(50001) == -1);
+    fixed_die = 2;
+    assert(roll(999,10,9999,9999,999,1,0,0,0,0));
+    assert(get_score()==10001 && get_damage()==13999);
+    assert(roll(1,10,-9999,-9999,0,1,0,0,0,0));
+    assert(get_score()==-9997 && get_damage()==0);
+    assert(!roll(1000,10,0,0,0,1,0,0,0,0));
+    assert(!roll(1,10,0,0,1000,1,0,0,0,0));
+    for (int sign=-1; sign<=1; sign+=2) {
+        assert(!roll(1,10,sign*10000,0,0,1,0,0,0,0));
+        assert(!roll(1,10,0,sign*10000,0,1,0,0,0,0));
+    }
     puts("OK");
 }

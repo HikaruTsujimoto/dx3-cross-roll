@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="version" content="1.4"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cross Roll | ダブルクロス 3rd 判定ツール</title>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="version" content="1.5"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cross Roll | ダブルクロス 3rd 判定ツール</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b101a;color:#edf3ff;font:14px system-ui,sans-serif;--line:#2b3546;--a:#61e4c4;--dim:#a1aec3;color-scheme:dark}header,main,footer{max-width:1080px;margin:auto;padding:0 24px}header,.row,h2,.field,.step,.buttons{display:flex;align-items:center;gap:10px}header,.row,.field{justify-content:space-between}header{height:82px;border-bottom:1px solid var(--line)}strong{font:bold italic 24px Arial;letter-spacing:-1px}em,b,small{color:var(--a)}small,code{font:600 12px monospace;letter-spacing:1px}h1{font-size:26px;margin:30px 0 23px;letter-spacing:.04em}h1 small{margin-left:15px}main>div{display:grid;grid-template-columns:38% 1fr;gap:20px;align-items:start}section{background:#141c29;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}h2{font-size:17px;margin:0}h2:before{content:'';width:4px;height:17px;background:var(--a);border-radius:4px}button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #3b485d;background:#202b3c;border-radius:9px;padding:10px 14px;font-weight:600}button:hover:enabled{filter:brightness(1.2)}button:disabled{opacity:.44;cursor:default}.quiet{color:var(--dim);background:none;border:none;padding:6px;font-size:13px}.field{margin-top:15px}.step{background:#0c1320;border:1px solid var(--line);padding:3px;border-radius:10px;gap:0}.step button{padding:0;width:33px;height:33px;border:none;font-size:20px;font-weight:400;border-radius:7px}.step input{appearance:textfield;background:none;width:64px;text-align:center;border:none;font:bold 18px monospace}input::-webkit-inner-spin-button{appearance:none}hr{border:none;border-top:1px solid var(--line);margin:22px 0}input[type=checkbox]{appearance:none;background:#485267;padding:3px;width:42px;border-radius:20px;margin:0;cursor:pointer}input:checked{background:var(--a)}input[type=checkbox]:before{content:'';display:block;width:16px;height:16px;background:white;border-radius:50%}input:checked:before{transform:translateX(20px);background:#102227}
 #roll{background:var(--a);color:#062820;width:100%;font-size:17px;padding:14px;border:none;margin-top:22px;display:flex;align-items:center;justify-content:center;gap:10px}.hero{background:radial-gradient(ellipse at 50% 22%,#19313e,transparent 62%),#141c29}.center{text-align:center;position:relative;padding:8px 0 14px}.center svg{display:block;margin:auto;max-width:100%}p,footer,summary,.note{color:var(--dim);font-size:13px;line-height:1.7}p{margin:6px 0}.buttons button{flex:1;color:#ccbfff;border-color:#65548a;background:#2a2542;padding:13px 2px}.buttons{margin-top:14px}.stats{display:flex;text-align:center;margin-top:16px;background:#0e1622;border-radius:10px;padding:14px 0}.stats div{flex:1;color:var(--dim);font-size:12px}.stats div+div{border-left:1px solid var(--line)}.stats b{display:block;font: bold 21px monospace;margin-top:5px}.history{margin-top:20px}footer{text-align:center;padding:22px 10px;font-size:11px}dialog{background:#182130;color:inherit;border:1px solid var(--line);border-radius:15px;width:min(92%,500px);padding:24px}dialog::backdrop{background:#000a}.dice{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:8px 0}.dice i{background:#263347;border-radius:6px;padding:6px;font:bold 15px monospace;min-width:30px;text-align:center}.dice .crit{background:#174842;color:var(--a)}.dice .magic{background:#453868;color:#eee0ff}.dice b{margin-left:auto}summary{cursor:pointer;padding:10px 0}details{border-top:1px solid var(--line);margin-top:12px}#log{max-height:400px;overflow:auto}#formula{color:var(--a)}[hidden]{display:none!important}
@@ -55,9 +55,10 @@ code,.calc,.metric b,.stats b,summary,#progress{overflow-wrap:anywhere}
 #progress{padding-top:12px}
 #cancel{width:100%;margin-top:8px}
 @media(max-width:450px){.step input.wide{width:70px}.side{padding:11px}.stage{gap:4px}.stage b{font-size:13px}.side .dice i{min-width:25px;font-size:14px}}
+.step input:invalid{color:#ff9ca7;outline:1px solid #ff9ca7;border-radius:4px}
 </style>
 <header><strong><em>◇</em> CROSS <em>ROLL</em></strong><button id="help">？ 使い方</button></header>
-<main><h1>ダイス判定 <small>DOUBLE CROSS  /  THE 3RD EDITION　v1.4</small></h1>
+<main><h1>ダイス判定 <small>DOUBLE CROSS  /  THE 3RD EDITION　v1.5</small></h1>
 <div><section><div class="row"><h2>判定設定</h2><button class="quiet" id="reset">↺ 初期化</button></div>
 <form id="form"><div id="check"></div><hr>
 <label class="row"><strong style="font: bold 15px system-ui">ダメージも振る</strong><input type="checkbox" id="attack" checked></label>
@@ -81,38 +82,26 @@ code,.calc,.metric b,.stats b,summary,#progress{overflow-wrap:anywhere}
 <div class="side attackSide"><h3>攻撃ダイス</h3><p>ダメージの出目を表示します。</p></div>
 </div></section>
 <section class="history"><div class="row"><h2>判定履歴</h2><button class="quiet" id="clear">履歴を消去</button></div><div id="log"><p>まだ判定がありません。</p></div></section>
-</main><footer>『ダブルクロス The 3rd Edition』非公式ファンツール<br>原作　矢野俊策／F.E.A.R.　発行　KADOKAWA<br><a style="color:var(--a)" href="https://github.com/HikaruTsujimoto/dx3-cross-roll/blob/main/dice.c">計算コード（C）</a>　·　<a style="color:var(--a)" href="?v=1.4">v1.4</a></footer>
+</main><footer>『ダブルクロス The 3rd Edition』非公式ファンツール<br>原作　矢野俊策／F.E.A.R.　発行　KADOKAWA<br><a style="color:var(--a)" href="https://github.com/HikaruTsujimoto/dx3-cross-roll/blob/main/dice.c">計算コード（C）</a>　·　<a style="color:var(--a)" href="?v=1.5">v1.5</a></footer>
 <dialog id="guide"><div class="row"><h2>使い方</h2><button onclick="this.closest('dialog').close()">閉じる</button></div>
 <p>ダイス数とクリティカル値（C値）、技能などの固定値を設定します。C値以上の目があればその段を10点とし、該当した個数だけ振り足します。最後の最大値と固定値を加算します。初回がすべて1なら達成値は0です。</p>
 <p>どちらの期待値もエフェクト使用前の理論平均です。攻撃力の期待値には、達成値に応じたダイス、攻撃ダイス数、固定の攻撃力を含みます。達成値が0以下のときはダメージを0として計算します。</p>
 <p>妖精の手、妖精の輪は各判定で順に1回ずつ使えます。初回の全1にも使用できます。シナリオ中の残り回数と侵蝕率は各自で管理してください。</p>
 <p>ダメージは命中を仮定した防御適用前の値です。達成値を10で割り、切り捨てて1を足し、「攻撃ダイス数」を加えた個数のD10と攻撃力を合計します。達成値が0以下なら振りません。エフェクトで増えた分だけ追加します。</p>
-<p>判定ダイスは最大200個です。固定値と攻撃力は負の整数も入力できます。攻撃ダイス数は0以上です。ダメージ用のダイスが1,000個を超える場合は出目別に個数を表示します。大量のダイスを振る途中でも中止できます。</p><p>設定変更は次の判定から反映されます。履歴はこのページを開いている間、最新30件を保持します。</p></dialog>
+<p>判定ダイス数は1〜999個、攻撃ダイス数は0〜999個です。固定値と攻撃力は−9999〜9999の整数を入力できます。ダメージ用のダイスが1,000個を超える場合は出目別に個数を表示します。大量のダイスを振る途中でも中止できます。</p><p>設定変更は次の判定から反映されます。履歴はこのページを開いている間、最新30件を保持します。</p></dialog>
 <script>
 const $=id=>document.getElementById(id)
-const fields=[['n','ダイス数',8,1,200],['c','クリティカル値',7,2,10],['m','固定値',4],['a','攻撃力',10],['x','攻撃ダイス数',0,0]]
+const fields=[['n','ダイス数',8,1,999],['c','クリティカル値',7,2,10],['m','固定値',4,-9999,9999],['a','攻撃力',10,-9999,9999],['x','攻撃ダイス数',0,0,999]]
 for(const [id,title,v,min,max] of fields){
- const spec=max?`type="number" min="${min}" max="${max}"`:
-  `type="text" inputmode="${id==='x'?'numeric':'text'}" pattern="${id==='x'?'':'-?'}[0-9]+" title="${id==='x'?'0以上の整数':'整数'}を入力してください"`
+ const spec=`type="number" min="${min}" max="${max}" step="1" title="${min}〜${max}の整数"`
  $(id==='a'||id==='x'?'power':'check').insertAdjacentHTML('beforeend',`<div class="field"><label for="${id}">${title}</label><div class="step"><button type="button" aria-label="${title}を減らす">−</button><input required ${spec} id="${id}" value="${v}"><button type="button" aria-label="${title}を増やす">＋</button></div></div>`)
  const input=$(id)
- function change(delta){
-  if(max)input.stepUp(delta)
-  else{
-   const next=integer(id)+BigInt(delta)
-   input.value=String(id==='x'&&next<0?0:next)
-  }
-  preview()
- }
- input.previousSibling.onclick=()=>change(-1)
- input.nextSibling.onclick=()=>change(1)
- if(!max)input.onkeydown=e=>{
-  if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();change(e.key==='ArrowUp'?1:-1)}
- }
+ input.previousSibling.onclick=()=>{input.stepDown();preview()}
+ input.nextSibling.onclick=()=>{input.stepUp();preview()}
 }
 function integer(id){
- const v=$(id).value
- return /^-?[0-9]+$/.test(v)?BigInt(v):0n
+ const input=$(id)
+ return input.validity.valid && Number.isInteger(input.valueAsNumber)?BigInt(input.valueAsNumber):0n
 }
 const randomBytes=new Uint8Array(16384)
 let offset=randomBytes.length
@@ -124,7 +113,7 @@ function d10(){
  }
 }
 // Generated by build.py from dice.c
-const wasmBase64='AGFzbQEAAAABPwlgAAF/YAF/AGACf38AYAN/f38BfGACf38BfGAFf39/f38BfGAEf39/fwF8YAF/AX9gCn9/f39/f39/f38BfwIxAwNlbnYEZHJhdwAAA2Vudg1yZWNvcmRfZGFtYWdlAAEDZW52CnJlY29yZF9kaWUAAgMLCgMEBQYHAAAAAAgFAwEAEQYJAX8BQYCAwAALB3sKBm1lbW9yeQIACGV4cGVjdGVkAAMLZGFtYWdlX21lYW4ABA5leHBlY3RlZEF0dGFjawAFDGRhbWFnZV9iYXRjaAAHCWdldF9zY29yZQAICmdldF9mYWlsZWQACQpnZXRfZGFtYWdlAAoIZ2V0X3VzZWQACwRyb2xsAAwKqQgKiQIDAnwCfwR8RAAAAAAAAAAAIQMCQCAAQQFIDQAgAUF1akF3SQ0ARAAAAAAAAPA/IQQgACEFA0AgBESamZmZmZm5P6IhBCAFQX9qIgUNAAsgAUF/aiEGQQsgAWu3RAAAAAAAACRAoyEHIAK3IAJBAWq3IASioSEDIAC3IQhEAAAAAAAA8D8hCQNAQQAhAgNAIAlBCiACIAYgAiABSBtrt6JEAAAAAAAAJECjIQpEAAAAAAAAAAAhBCAAIQUDQEQAAAAAAADwPyAEoSAKoiAEoCEEIAVBf2oiBQ0ACyADIASgIQMgAkEBaiICQQpHDQALIAcgCaIiCSAIokSbK6GGm4QGPWQNAAsLIAMLEwAgALdEAAAAAAAAFkCiIAG3oAuHAQECfEQAAAAAAAAAACEFAkAgAEEBSA0AIAFBdWpBd0kNACAEQQFqt0QAAAAAAAAWQKIgA7egIAAgASACQQEQhoCAgACiIQVBCiEEA0AgACABIAIgBBCGgICAACIGRJsroYabhAY9Yw0BIARBCmohBCAGRAAAAAAAABZAoiAFoCEFDAALCyAFC6oBAgF/AnxBCiACQX9zIANqIgJBASACQQFKGyIDQQpuIgRBdmwgA2oiAyABQX9qIAMgAUgba7dEAAAAAAAAJECjIQUCQCACQQpIDQAgBEEBIARBAUsbIQJBCyABa7dEAAAAAAAAJECjIQYDQCAGIAWiIQUgAkF/aiICDQALC0QAAAAAAAAAACEGA0BEAAAAAAAA8D8gBqEgBaIgBqAhBiAAQX9qIgANAAsgBgtAAQJ/QX8hAQJAIABB0IYDSw0AQQAhASAARQ0AA0AQgICAgAAiAhCBgICAACACIAFqIQEgAEF/aiIADQALCyABCwsAQQAoAoCAwIAACwsAQQAoAoSAwIAACwsAQQAoAoiAwIAACwsAQQAoAoyAwIAAC+ECAQN/QQAhCgJAIABBt35qQbh+SQ0AIAFBdWpBd0kNACAHQQFKDQBBACAGQQBKIAdqNgKMgMCAAEEBIAAgBhshCwJAA0AgBiEMAkAgC0EBTg0AQQAhAAwCC0EAIQpBACEHQQAhAANAEICAgIAAIgYgChCCgICAACAGIAAgBiAAShshACAHIAYgAU5qIQcgCyAKQQFqIgpHDQALIAxBAWohBiAHIQsgBw0ACwtBASEKQQAgDEUgAEEBRnEiBjYChIDAgABBAEEAIAxBCmwgAmogAGogBhsiBzYCgIDAgABBACEGQQAhAAJAIAVFDQBBACEGQQAhACAHQQFIDQAgCSADIAgbQQAgBCAHQQpuakEBaiIGGyEAC0EAIAA2AoiAwIAAIAYgCEwNACAGIAhrIQYDQBCAgICAACIAEIGAgIAAQQAgAEEAKAKIgMCAAGo2AoiAwIAAIAZBf2oiBg0ACwsgCgs='
+const wasmBase64='AGFzbQEAAAABPwlgAAF/YAF/AGACf38AYAN/f38BfGACf38BfGAFf39/f38BfGAEf39/fwF8YAF/AX9gCn9/f39/f39/f38BfwIxAwNlbnYEZHJhdwAAA2Vudg1yZWNvcmRfZGFtYWdlAAEDZW52CnJlY29yZF9kaWUAAgMLCgMEBQYHAAAAAAgFAwEAEQYJAX8BQYCAwAALB3sKBm1lbW9yeQIACGV4cGVjdGVkAAMLZGFtYWdlX21lYW4ABA5leHBlY3RlZEF0dGFjawAFDGRhbWFnZV9iYXRjaAAHCWdldF9zY29yZQAICmdldF9mYWlsZWQACQpnZXRfZGFtYWdlAAoIZ2V0X3VzZWQACwRyb2xsAAwKyggKiQIDAnwCfwR8RAAAAAAAAAAAIQMCQCAAQQFIDQAgAUF1akF3SQ0ARAAAAAAAAPA/IQQgACEFA0AgBESamZmZmZm5P6IhBCAFQX9qIgUNAAsgAUF/aiEGQQsgAWu3RAAAAAAAACRAoyEHIAK3IAJBAWq3IASioSEDIAC3IQhEAAAAAAAA8D8hCQNAQQAhAgNAIAlBCiACIAYgAiABSBtrt6JEAAAAAAAAJECjIQpEAAAAAAAAAAAhBCAAIQUDQEQAAAAAAADwPyAEoSAKoiAEoCEEIAVBf2oiBQ0ACyADIASgIQMgAkEBaiICQQpHDQALIAcgCaIiCSAIokSbK6GGm4QGPWQNAAsLIAMLEwAgALdEAAAAAAAAFkCiIAG3oAuHAQECfEQAAAAAAAAAACEFAkAgAEEBSA0AIAFBdWpBd0kNACAEQQFqt0QAAAAAAAAWQKIgA7egIAAgASACQQEQhoCAgACiIQVBCiEEA0AgACABIAIgBBCGgICAACIGRJsroYabhAY9Yw0BIARBCmohBCAGRAAAAAAAABZAoiAFoCEFDAALCyAFC6oBAgF/AnxBCiACQX9zIANqIgJBASACQQFKGyIDQQpuIgRBdmwgA2oiAyABQX9qIAMgAUgba7dEAAAAAAAAJECjIQUCQCACQQpIDQAgBEEBIARBAUsbIQJBCyABa7dEAAAAAAAAJECjIQYDQCAGIAWiIQUgAkF/aiICDQALC0QAAAAAAAAAACEGA0BEAAAAAAAA8D8gBqEgBaIgBqAhBiAAQX9qIgANAAsgBgtAAQJ/QX8hAQJAIABB0IYDSw0AQQAhASAARQ0AA0AQgICAgAAiAhCBgICAACACIAFqIQEgAEF/aiIADQALCyABCwsAQQAoAoCAwIAACwsAQQAoAoSAwIAACwsAQQAoAoiAwIAACwsAQQAoAoyAwIAAC4IDAQN/QQAhCgJAIABBmHhqQZl4SQ0AIAFBdWpBd0kNACAHQQFKDQAgBEHnB0sNACACQfCxf2pB4eN+SQ0AIANB8LF/akHh435JDQBBACAGQQBKIAdqNgKMgMCAAEEBIAAgBhshCwJAA0AgBiEMAkAgC0EBTg0AQQAhAAwCC0EAIQpBACEHQQAhAANAEICAgIAAIgYgChCCgICAACAGIAAgBiAAShshACAHIAYgAU5qIQcgCyAKQQFqIgpHDQALIAxBAWohBiAHIQsgBw0ACwtBASEKQQAgDEUgAEEBRnEiBjYChIDAgABBAEEAIAxBCmwgAmogAGogBhsiBzYCgIDAgABBACEGQQAhAAJAIAVFDQBBACEGQQAhACAHQQFIDQAgCSADIAgbIQAgBCAHQQpuakEBaiEGC0EAIAA2AoiAwIAAIAYgCEwNACAGIAhrIQYDQBCAgICAACIAEIGAgIAAQQAgAEEAKAKIgMCAAGo2AoiAwIAAIAZBf2oiBg0ACwsgCgs='
 let drawDie, active
 const engine=new WebAssembly.Instance(
  new WebAssembly.Module(Uint8Array.from(atob(wasmBase64),v=>v.charCodeAt(0))),
@@ -183,7 +172,11 @@ function means(n,c,m,a,x){
 function preview(){
  $('power').hidden=!$('attack').checked
  for(const id of ['a','x'])$(id).disabled=$('power').hidden
- for(const id of ['m','a','x'])$(id).classList.toggle('wide',$(id).value.length>5)
+ for(const [id,, ,min,max] of fields){
+  const input=$(id)
+  input.previousSibling.disabled=input.valueAsNumber<=min
+  input.nextSibling.disabled=input.valueAsNumber>=max
+ }
  const n=+$('n').value,c=+$('c').value,m=integer('m')
  const valid=['n','c','m'].every(k=>$(k).validity.valid)
  const [score,damage]=valid?means(n,c,m,integer('a'),integer('x')):['—','—']
